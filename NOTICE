@@ -1,0 +1,33 @@
+Modcron XLSX nodes
+Copyright 2026 Luumo Factory Limited
+
+This product is a plugin for Modcron and is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The plugin jar bundles third-party software, shaded in and relocated under com.modcron.xlsx.shaded (so a server or
+another plugin with its own copy never meets ours). Each is under its own licence; the texts are in LICENSES/ and in
+the jar's META-INF/LICENSES/. All of it is unmodified.
+
+  fastexcel and fastexcel-reader 0.20.4 (org.dhatim:fastexcel, org.dhatim:fastexcel-reader)
+    Copyright 2016 Dhatim. Apache License 2.0. Reads and writes .xlsx files.
+    https://github.com/dhatim/fastexcel
+  opczip 1.2.0 (com.github.rzymek:opczip)
+    Apache License 2.0. Writes the zip container of a workbook. https://github.com/rzymek/opczip
+  Aalto XML 1.4.0 (com.fasterxml:aalto-xml)
+    Copyright FasterXML, LLC. Apache License 2.0. The XML parser the reader uses. https://github.com/FasterXML/aalto-xml
+  Stax2 API 4.3.0 (org.codehaus.woodstox:stax2-api)
+    Copyright (c) 2008+, FasterXML, LLC. BSD-2-Clause. See LICENSES/stax2-api-BSD-2-Clause.txt.
+    https://github.com/FasterXML/stax2-api
+  Apache Commons Compress 1.28.0, Commons Codec 1.19.0, Commons IO 2.20.0, Commons Lang 3.18.0
+    The Apache Software Foundation. Apache License 2.0. Reads the zip container. https://commons.apache.org
+
+The NOTICE texts of the bundled Apache libraries, passed on:
+
+  Apache Commons Compress / Codec / IO: Copyright 2002-2025 The Apache Software Foundation
+  Apache Commons Lang: Copyright 2001-2025 The Apache Software Foundation
+  These products include software developed at The Apache Software Foundation (https://www.apache.org/).
+  fastexcel, fastexcel-reader, opczip and Aalto XML ship no NOTICE file.
+
+The Modcron Node API and Jackson are provided by the Modcron server that loads a plugin and are not part of its jar.
+
+The tests use workbook files made by Excel and LibreOffice that come from fastexcel's own test files
+(src/test/resources/fixtures, Apache License 2.0, Copyright 2016 Dhatim), with the authors named in their document properties blanked. They are not part of the plugin jar.
