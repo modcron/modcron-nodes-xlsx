@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.modcron</groupId>
   <artifactId>modcron-nodes-xlsx</artifactId>
-  <version>0.1.0</version>
+  <version>0.1.1-SNAPSHOT</version>
   <name>Modcron XLSX nodes</name>
   <description>XLSX Read and XLSX Write nodes for Modcron, as a plugin jar.</description>
   <url>https://github.com/modcron/modcron-nodes-xlsx</url>
