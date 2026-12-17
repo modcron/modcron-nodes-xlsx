@@ -35,7 +35,7 @@ import tools.jackson.databind.node.ObjectNode;
 @NodeType(
     id = "xlsx-write",
     name = "XLSX Write",
-    category = "xlsx",
+    category = "data",
     icon = "file-spreadsheet",
     outputs = {"out"},
     simulateSafe = true,

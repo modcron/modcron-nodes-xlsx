@@ -31,7 +31,7 @@ import tools.jackson.databind.node.ObjectNode;
 @NodeType(
     id = "xlsx-read",
     name = "XLSX Read",
-    category = "xlsx",
+    category = "data",
     icon = "file-spreadsheet",
     outputs = {"out", "done"},
     streamInputs = {"in"},
