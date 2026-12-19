@@ -84,7 +84,7 @@ class StreamTest {
     f.deploy();
     f.fire(Map.of("file", "files:big.xlsx"));
     Flows.awaitCount("error", 1, Duration.ofSeconds(60));
-    assertThat(Flows.all("error").getFirst().error().what()).contains("over this node's Largest file of 1.00 MiB");
+    assertThat(Flows.all("error").getFirst().error().what()).contains("over this node's Largest file of 1.00 MB");
     assertThat(Flows.count("rows")).isZero();
   }
 

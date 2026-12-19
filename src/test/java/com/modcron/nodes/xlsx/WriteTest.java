@@ -150,7 +150,7 @@ class WriteTest {
       java.util.Random r = new java.util.Random(1);
       for (int i = 0; i < 90_000; i++) j.add("{\"a\":\"" + Long.toHexString(r.nextLong()) + Long.toHexString(r.nextLong()) + "\"}");
       h.send(j.toString());
-      assertThat(h.nextError().error().what()).contains("over this node's Largest file of 1.00 MiB");
+      assertThat(h.nextError().error().what()).contains("over this node's Largest file of 1.00 MB");
     }
   }
 

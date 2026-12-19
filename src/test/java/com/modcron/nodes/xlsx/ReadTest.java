@@ -174,7 +174,7 @@ class ReadTest {
     assertThat(big.length).isLessThan(1_000_000);
     try (NodeHarness h = harness(Map.of("largestUnpackedMib", 8))) {
       send(h, big);
-      assertThat(error(h)).contains("unpacks to more than 8.00 MiB").contains("Largest unpacked size");
+      assertThat(error(h)).contains("unpacks to more than 8.00 MB").contains("Largest unpacked size");
       h.expectNothing(Duration.ofMillis(200));
     }
   }
@@ -183,7 +183,7 @@ class ReadTest {
   void aFileOverTheLargestFileIsRefused() throws Exception {
     try (NodeHarness h = harness(Map.of("largestFileMib", 1))) {
       send(h, new byte[3 * 1024 * 1024]);
-      assertThat(error(h)).contains("over this node's Largest file of 1.00 MiB");
+      assertThat(error(h)).contains("over this node's Largest file of 1.00 MB");
     }
   }
 
@@ -269,7 +269,7 @@ class ReadTest {
     Files.write(area.resolve("big.xlsx"), big);
     try (NodeHarness h = NodeHarness.of(XlsxRead.class).config(Map.of()).simulating(true).pluginData(data).smallestServer().start()) {
       send(h, big);
-      assertThat(error(h)).contains("a simulation holds the workbook in memory").contains("4.00 MiB").contains("Nothing was read");
+      assertThat(error(h)).contains("a simulation holds the workbook in memory").contains("4.00 MB").contains("Nothing was read");
     }
     try (NodeHarness h = NodeHarness.of(XlsxRead.class).config(Map.of("source", "file", "file", "files:big.xlsx")).fileArea("files", area).simulating(true).pluginData(data).smallestServer().start()) {
       h.send("{}");

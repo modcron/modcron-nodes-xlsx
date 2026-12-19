@@ -120,7 +120,7 @@ final class Source implements AutoCloseable {
             + Sizes.bytes(size)
             + ", over this node's Largest file of "
             + Sizes.bytes(limit)
-            + ": raise the limit (at most 2,048 MiB), or save a smaller workbook.");
+            + ": raise the limit (at most 2,048 MB), or save a smaller workbook.");
   }
 
   @Override

@@ -49,7 +49,7 @@ import tools.jackson.databind.node.ObjectNode;
             + " null, and a formula gives the value Excel last worked out. A message's workbook gives"
             + " one message per row ({row, number, sheet}, marked as Split marks its parts, so Join"
             + " puts them back) and, after them, one message on 'done' with the totals, or one message"
-            + " with all rows; at most 10,000 rows (and about 4 MiB) at a time: read a larger sheet as"
+            + " with all rows; at most 10,000 rows (and about 4 MB) at a time: read a larger sheet as"
             + " a stream, or by Range. Refused in words, never cut short: a workbook over Largest file"
             + " or that unpacks to more than Largest unpacked size (a workbook is a zip of XML, so"
             + " this is counted as it is unpacked), a sheet over Most rows or Most cells, a file that"
@@ -164,20 +164,20 @@ public class XlsxRead implements ProcessNode<XlsxRead.Config>, StreamNode<XlsxRe
                       + " one message per row.")
           String sendAs,
       @Field(
-              label = "Largest file (MiB)",
+              label = "Largest file (MB)",
               kind = FieldKind.NUMBER,
               defaultValue = "64",
               help =
-                  "The largest workbook file, 1 to 2,048 MiB. A bigger one is refused in words."
-                      + " A workbook over 1 MiB is kept in a temporary file in the plugin's data"
+                  "The largest workbook file, 1 to 2,048 MB. A bigger one is refused in words."
+                      + " A workbook over 1 MB is kept in a temporary file in the plugin's data"
                       + " folder while it is read, never in memory.")
           Integer largestFileMib,
       @Field(
-              label = "Largest unpacked size (MiB)",
+              label = "Largest unpacked size (MB)",
               kind = FieldKind.NUMBER,
               defaultValue = "256",
               help =
-                  "What the workbook may unpack to, 1 to 4,096 MiB, counted as every part is"
+                  "What the workbook may unpack to, 1 to 4,096 MB, counted as every part is"
                       + " unpacked (a workbook is a zip of XML, and a small file can unpack to a very"
                       + " large one). A workbook over it is refused before any row is read.")
           Integer largestUnpackedMib,
@@ -340,7 +340,7 @@ public class XlsxRead implements ProcessNode<XlsxRead.Config>, StreamNode<XlsxRe
   private static NodeError tooLarge(String what, long size, long limit) {
     return new NodeError(
         what + " is " + Sizes.bytes(size) + ", over this node's Largest file of " + Sizes.bytes(limit)
-            + ": raise the limit (at most 2,048 MiB), or save a smaller workbook.");
+            + ": raise the limit (at most 2,048 MB), or save a smaller workbook.");
   }
 
   private Source fromFile(Message in, Config c, NodeHost<Config> host) throws NodeError, IOException {
@@ -472,9 +472,9 @@ public class XlsxRead implements ProcessNode<XlsxRead.Config>, StreamNode<XlsxRe
     if (c.sendAs() != null && !List.of("rows", "table").contains(c.sendAs()))
       problems.add(Problem.error("sendAs", "Choose rows or table."));
     if (c.largestFileMib() != null && (c.largestFileMib() < 1 || c.largestFileMib() > MAX_FILE_MIB))
-      problems.add(Problem.error("largestFileMib", "Largest file is 1 to 2,048 MiB."));
+      problems.add(Problem.error("largestFileMib", "Largest file is 1 to 2,048 MB."));
     if (c.largestUnpackedMib() != null && (c.largestUnpackedMib() < 1 || c.largestUnpackedMib() > MAX_UNPACKED_MIB))
-      problems.add(Problem.error("largestUnpackedMib", "Largest unpacked size is 1 to 4,096 MiB."));
+      problems.add(Problem.error("largestUnpackedMib", "Largest unpacked size is 1 to 4,096 MB."));
     if (c.mostRows() != null && (c.mostRows() < 1 || c.mostRows() > 1_048_576))
       problems.add(Problem.error("mostRows", "Most rows is 1 to 1,048,576."));
     if (c.mostCells() != null && (c.mostCells() < 1 || c.mostCells() > 100_000_000L))

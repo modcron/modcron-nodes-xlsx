@@ -153,10 +153,10 @@ public class XlsxWrite implements ProcessNode<XlsxWrite.Config> {
               help = "The most cells written, 1 to 5,000,000. More is refused in words.")
           Integer mostCells,
       @Field(
-              label = "Largest file (MiB)",
+              label = "Largest file (MB)",
               kind = FieldKind.NUMBER,
               defaultValue = "16",
-              help = "The largest workbook written, 1 to 256 MiB. A workbook that comes out larger is refused in words.")
+              help = "The largest workbook written, 1 to 256 MB. A workbook that comes out larger is refused in words.")
           Integer largestFileMib) {}
 
   @Override
@@ -373,7 +373,7 @@ public class XlsxWrite implements ProcessNode<XlsxWrite.Config> {
     private void room(long n) throws IOException {
       count += n;
       if (count > limit)
-        throw new IOException(new NodeError("The workbook is over this node's Largest file of " + Sizes.bytes(limit) + " (counted as it is written): raise it (at most 256 MiB), or write fewer rows. Nothing was written."));
+        throw new IOException(new NodeError("The workbook is over this node's Largest file of " + Sizes.bytes(limit) + " (counted as it is written): raise it (at most 256 MB), or write fewer rows. Nothing was written."));
     }
 
     @Override
@@ -434,7 +434,7 @@ public class XlsxWrite implements ProcessNode<XlsxWrite.Config> {
     if (c.mostCells() != null && (c.mostCells() < 1 || c.mostCells() > 5_000_000))
       problems.add(Problem.error("mostCells", "Most cells is 1 to 5,000,000."));
     if (c.largestFileMib() != null && (c.largestFileMib() < 1 || c.largestFileMib() > 256))
-      problems.add(Problem.error("largestFileMib", "Largest file is 1 to 256 MiB."));
+      problems.add(Problem.error("largestFileMib", "Largest file is 1 to 256 MB."));
     return problems;
   }
 }

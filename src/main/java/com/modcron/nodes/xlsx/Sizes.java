@@ -11,8 +11,8 @@ final class Sizes {
   private Sizes() {}
 
   static String bytes(long n) {
-    if (n >= MIB) return String.format(Locale.ROOT, "%.2f MiB", n / (double) MIB);
-    if (n >= KIB) return String.format(Locale.ROOT, "%.1f KiB", n / (double) KIB);
+    if (n >= MIB) return String.format(Locale.ROOT, "%.2f MB", n / (double) MIB);
+    if (n >= KIB) return String.format(Locale.ROOT, "%.1f KB", n / (double) KIB);
     return n + " bytes";
   }
 

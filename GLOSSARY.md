@@ -25,12 +25,12 @@ before any row is read. _Avoid_: uncompressed size, inflated size.
 **Most rows / Most cells** — The most rows, or cells, a node reads from a sheet or writes into one. Past them the
 node refuses in words and sends nothing; it never cuts a sheet short.
 
-**Temporary file** — Where a workbook over 1 MiB is kept while it is read, in the plugin's own data folder, so a
+**Temporary file** — Where a workbook over 1 MB is kept while it is read, in the plugin's own data folder, so a
 large workbook is never in memory whole. Deleted when the read ends; left-overs of a stopped server are swept when a
 node starts.
 
 **Serial** — The number Excel keeps for a date or time: days since 1899-12-30 (or 1904-01-01 in a workbook that says
 so), with the day's fraction. *Dates: serial* gives it as it is; *iso* gives text.
 
-**Page (of a message's workbook)** — What one XLSX Read message may send: at most 10,000 rows and about 4 MiB as the
+**Page (of a message's workbook)** — What one XLSX Read message may send: at most 10,000 rows and about 4 MB as the
 inboxes count them. A larger sheet is read as a stream.
