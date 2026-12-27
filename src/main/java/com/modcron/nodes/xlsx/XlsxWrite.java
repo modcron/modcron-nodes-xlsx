@@ -192,7 +192,7 @@ public class XlsxWrite implements ProcessNode<XlsxWrite.Config> {
         try {
           target.write(
               "error".equals(c.ifExists()) ? WriteMode.CREATE_NEW : WriteMode.REPLACE,
-              out -> written[0] = build(out, t, c, sheet, limit, lease));
+              out -> written[0] = build(out, t, c, sheet, limit));
         } catch (NotWhenSimulating e) {
           throw e;
         }
@@ -200,7 +200,7 @@ public class XlsxWrite implements ProcessNode<XlsxWrite.Config> {
         summary.put("file", target.text());
       } else {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream((int) Math.min(limit, 64 * Sizes.KIB));
-        size = build(bytes, t, c, sheet, limit, lease);
+        size = build(bytes, t, c, sheet, limit);
         if (file) {
           host.log()
               .info(
@@ -275,7 +275,7 @@ public class XlsxWrite implements ProcessNode<XlsxWrite.Config> {
   }
 
   /** Writes the workbook and returns its size; refuses one over the limit while it is written. */
-  private static long build(OutputStream to, Table t, Config c, String sheet, long limit, MemoryLease lease)
+  private static long build(OutputStream to, Table t, Config c, String sheet, long limit)
       throws NodeError, IOException {
     boolean dates = !Boolean.FALSE.equals(c.dates());
     boolean headerOn = !Boolean.FALSE.equals(c.headerRow()) && !t.header.isEmpty();

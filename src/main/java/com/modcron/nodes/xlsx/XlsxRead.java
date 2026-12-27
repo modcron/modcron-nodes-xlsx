@@ -204,7 +204,7 @@ public class XlsxRead implements ProcessNode<XlsxRead.Config>, StreamNode<XlsxRe
   @Override
   public Outputs onMessage(Message in, NodeHost<Config> host) throws Exception {
     Config c = host.config();
-    SheetRead.Asked asked = asked(c, in, host, PAGE_COST);
+    SheetRead.Asked asked = asked(c, in, PAGE_COST);
     boolean fromFile = "file".equals(c.source());
     String[] chosen = {null};
     List<Integer> rowNumbers = new ArrayList<>();
@@ -391,7 +391,7 @@ public class XlsxRead implements ProcessNode<XlsxRead.Config>, StreamNode<XlsxRe
     String name = in.info() == null || in.info().name() == null || in.info().name().isBlank() ? "the stream" : "Stream " + in.info().name();
     long limit = limit(c);
     if (in.info() != null && in.info().length() > limit) throw tooLarge(name, in.info().length(), limit);
-    SheetRead.Asked asked = asked(c, origin, host, 1 * Sizes.MIB);
+    SheetRead.Asked asked = asked(c, origin, 1 * Sizes.MIB);
     try (Source src = Source.from(in.body(), limit, host, name)) {
       long[] sent = {0};
       SheetRead.Done done =
@@ -425,7 +425,7 @@ public class XlsxRead implements ProcessNode<XlsxRead.Config>, StreamNode<XlsxRe
     return (c.largestFileMib() == null ? DEFAULT_FILE_MIB : c.largestFileMib()) * Sizes.MIB;
   }
 
-  private static SheetRead.Asked asked(Config c, Message in, NodeHost<Config> host, long extra) throws NodeError {
+  private static SheetRead.Asked asked(Config c, Message in, long extra) throws NodeError {
     Cells.Range range;
     try {
       range = Cells.Range.parse(c.range() == null ? null : render(c.range(), in, "Range"));
