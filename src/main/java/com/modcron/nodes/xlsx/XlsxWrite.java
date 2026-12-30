@@ -128,7 +128,11 @@ public class XlsxWrite implements ProcessNode<XlsxWrite.Config> {
               showWhen = "output=file",
               help =
                   "The file to write: an area and a path, such as files:out/orders.xlsx (a whole path"
-                      + " where the server allows any path). May hold {{path}} templates.")
+                      + " where the server allows any path). May hold {{path}} templates."
+                      + " Refused: a value from the message that brings a .. into the path, or that"
+                      + " leaves the end of the path empty. {{vars.x}} and {{secrets.x}} are not"
+                      + " checked. A value such as C:/a or //host/a after other text stays inside"
+                      + " the folder.")
           String file,
       @Field(
               label = "If the file exists",
@@ -175,7 +179,9 @@ public class XlsxWrite implements ProcessNode<XlsxWrite.Config> {
     if (file) {
       if (c.file() == null || c.file().isBlank())
         throw new NodeError("No file given: write it as area:path, such as files:out/orders.xlsx.");
-      target = host.files().file(XlsxRead.render(c.file(), in, "File"));
+      String path = XlsxRead.render(c.file(), in, "File");
+      MessagePath.check("File", c.file(), in);
+      target = host.files().file(path);
       if ("error".equals(c.ifExists()) && !host.simulating() && target.exists())
         throw new NodeError("File " + target.text() + " exists already (If the file exists: error).");
     } else {

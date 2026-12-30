@@ -36,6 +36,7 @@ Writes rows from the message as a workbook with one sheet, as an attachment or a
 - **Rows:** a list of objects (columns from their keys, or *Columns*) or a list of lists. The first row holds the column names, in bold and kept in view when you scroll.
 - **Types:** numbers, booleans and text as they are (a text that begins with `=` is text, never a formula); `null` is an empty cell; a text that is exactly an ISO date or timestamp becomes a date cell (*Dates*); a list or object is written as its JSON text.
 - **Limits** (refused in words, nothing written): *Most rows* 100,000, *Most cells* 200,000, *Largest file* 16 MB, a text of at most 32,767 characters, a sheet name Excel accepts.
+- In the *File* of both nodes, a value from the message that brings a `..` into the path, or that leaves the end of the path empty (`files:out/{{payload.name}}` with an empty name), is refused in words.
 - The message goes on with a summary as its payload: `{name, sheet, rows, cells, size}`, or `{file, sheet, rows, cells, size}` for a file.
 
 ## Simulate

@@ -97,7 +97,11 @@ public class XlsxRead implements ProcessNode<XlsxRead.Config>, StreamNode<XlsxRe
                   "The workbook: an area and a path, such as files:in/orders.xlsx; a whole path from"
                       + " the root where the server allows any path. The default, {{payload.file}}, is"
                       + " the file the message names (File Watch sends it as payload.file). A path"
-                      + " from a message is checked when it is read.")
+                      + " from a message is checked when it is read."
+                      + " Refused: a value from the message that brings a .. into the path, or that"
+                      + " leaves the end of the path empty. {{vars.x}} and {{secrets.x}} are not"
+                      + " checked. A value such as C:/a or //host/a after other text stays inside"
+                      + " the folder.")
           String file,
       @Field(
               label = "Only in area",
@@ -359,6 +363,7 @@ public class XlsxRead implements ProcessNode<XlsxRead.Config>, StreamNode<XlsxRe
     if (template == null || template.isBlank())
       throw new NodeError("No file given: write it as area:path, such as files:in/orders.xlsx.");
     String text = render(template, in, "File");
+    MessagePath.check("File", template, in);
     boolean whole = text.startsWith("/") || text.startsWith("\\") || text.matches("[A-Za-z]:[/\\\\].*");
     if (onlyArea != null && !onlyArea.isBlank()) {
       String only = onlyArea.strip();

@@ -111,6 +111,26 @@ class WriteTest {
     }
   }
 
+  /** A name from the message led the workbook to another folder of the area, or to a file called as the folder. */
+  @Test
+  void aValueThatBringsDotsOrLeavesTheNameEmptyIsRefused() throws Exception {
+    try (NodeHarness h = writer(Map.of("output", "file", "file", "files:out/{{payload.n}}"))) {
+      h.send("{\"n\":\"../a.xlsx\"}");
+      assertThat(h.nextError().error().what()).startsWith("File is refused: the value of {{payload.n}} ").contains("brings a \"..\"");
+      for (String empty : java.util.List.of("", ".")) {
+        h.send("{\"n\":\"" + empty + "\"}");
+        assertThat(h.nextError().error().what()).startsWith("File is refused: ").contains("leaves the end of the path empty");
+      }
+      assertThat(area).isEmptyDirectory();
+      h.send("{\"n\":\"//host/a.xlsx\"}"); // inside the folder, as plain parts
+      assertThat(h.next("out").payload().get("file").asString()).isEqualTo("files:out/host/a.xlsx");
+    }
+    try (NodeHarness h = writer(Map.of("output", "file", "file", "files:out/../{{payload.n}}"))) {
+      h.send("{\"n\":\"b.xlsx\"}"); // typed by the author
+      assertThat(h.next("out").payload().get("file").asString()).isEqualTo("files:b.xlsx");
+    }
+  }
+
   @Test
   void simulatingWritesNothingAndSaysWhatItWould() throws Exception {
     try (NodeHarness h = NodeHarness.of(XlsxWrite.class).config(Map.of("output", "file", "file", "files:sim.xlsx")).simulating(true).fileArea("files", area).start()) {

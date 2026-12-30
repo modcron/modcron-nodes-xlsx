@@ -130,6 +130,24 @@ class ReadTest {
     }
   }
 
+  /** A name from the message led to a workbook in another folder of the area. */
+  @Test
+  void aValueThatBringsDotsOrLeavesTheNameEmptyIsRefused() throws Exception {
+    Files.write(area.resolve("a.xlsx"), Books.sheet(2));
+    try (NodeHarness h = harness(Map.of("source", "file", "file", "files:in/{{payload.f}}", "sendAs", "table"))) {
+      h.send("{\"f\":\"../a.xlsx\"}");
+      assertThat(error(h)).startsWith("File is refused: the value of {{payload.f}} ").contains("brings a \"..\"");
+      h.send("{\"f\":\"\"}");
+      assertThat(error(h)).contains("leaves the end of the path empty");
+    }
+    try (NodeHarness h = harness(Map.of("source", "file", "sendAs", "table"))) { // the default, {{payload.file}}
+      h.send("{\"file\":\"files:in/../a.xlsx\"}");
+      assertThat(error(h)).contains("brings a \"..\"");
+      h.send("{\"file\":\"files:a.xlsx\"}");
+      assertThat(h.next("out").payload().get("count").asInt()).isEqualTo(2);
+    }
+  }
+
   @Test
   void aFileInAnAreaIsReadWhenAskedFor() throws Exception {
     Files.write(area.resolve("a.xlsx"), Books.sheet(2));
