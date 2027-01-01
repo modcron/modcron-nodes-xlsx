@@ -203,7 +203,7 @@ public class XlsxRead implements ProcessNode<XlsxRead.Config>, StreamNode<XlsxRe
     Source.sweep(host);
   }
 
-  // ------------------------------------------------------------ a message's workbook
+  // a message's workbook
 
   @Override
   public Outputs onMessage(Message in, NodeHost<Config> host) throws Exception {
@@ -387,7 +387,7 @@ public class XlsxRead implements ProcessNode<XlsxRead.Config>, StreamNode<XlsxRe
     }
   }
 
-  // ------------------------------------------------------------ a stream
+  // a stream
 
   @Override
   public void onStream(StreamIn in, StreamOuts outs, StreamHost<Config> host) throws Exception {
@@ -424,7 +424,7 @@ public class XlsxRead implements ProcessNode<XlsxRead.Config>, StreamNode<XlsxRe
     }
   }
 
-  // ------------------------------------------------------------ shared
+  // shared
 
   private static long limit(Config c) {
     return (c.largestFileMib() == null ? DEFAULT_FILE_MIB : c.largestFileMib()) * Sizes.MIB;
